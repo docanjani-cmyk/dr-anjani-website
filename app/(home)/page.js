@@ -606,7 +606,7 @@ export default function Home({ initialBookingOpen = false }) {
               In Their Own Words
             </h2>
             <p className="text-sm" style={{ color: '#7A9C90' }}>
-              Unedited Google reviews · every card links to the original · {REVIEW_STATS.total} reviews as of September 2026
+              Unedited Google reviews · every card links to the original · {REVIEW_STATS.total} reviews as of November 2026
             </p>
           </div>
 

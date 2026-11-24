@@ -60,6 +60,16 @@ const CURATED = [
   { order: 290, condition: 'Gynaecological Care',                   pages: ['cosmetic'] },
   { order: 34,  condition: 'Gynaecological Care',                   pages: ['cosmetic'] },
   { order: 211, condition: 'Fibroid Removal',                       pages: ['cosmetic', 'second-opinion-lap', 'hysterectomy'] },
+
+  // ── newer reviews, spot-checked 2026-11-23 (listing now at 487) ─────────
+  { order: -2,  condition: 'Laparoscopic Hysterectomy, Cyst & IVF',  pages: ['hysterectomy', 'ivf', 'second-opinion-ivf'] },
+  { order: -3,  condition: 'Laparoscopic Fibroid & Endometriosis Surgery', pages: ['laparoscopy', 'second-opinion-lap'] },
+  { order: -1,  condition: 'Laparoscopic Hysterectomy & Delivery',   pages: ['home', 'hysterectomy', 'laparoscopy'] },
+  { order: -4,  condition: 'Laparoscopic Myomectomy',                pages: ['hysterectomy', 'laparoscopy'] },
+  { order: -5,  condition: 'Laparoscopic Myomectomy & Ovarian Cystectomy', pages: ['laparoscopy'] },
+  { order: -6,  condition: 'Laparoscopic Hysterectomy',              pages: ['hysterectomy'] },
+  { order: -7,  condition: 'Laparoscopic Ovarian Cystectomy',        pages: ['laparoscopy'] },
+  { order: -8,  condition: 'Pregnancy Care & Delivery',              pages: ['home', 'pregnancy'] },
 ]
 
 /** Practo reviews kept where Google has little topical coverage. Not verifiable, so no link. */
@@ -70,6 +80,7 @@ const PRACTO = [
   { pages: ['pcos'], name: 'Verified Patient', condition: 'PCOD/PCOS Treatment', date: 'April 2026', review: 'Consulted Dr. Anjani — very gentle and soft spoken, cleared all my doubts. The staff were equally helpful. What I really appreciated was that she advised only the necessary blood tests and scans — no unnecessary investigations. I had a really good experience. Highly recommended.' },
   { pages: ['cosmetic'], name: 'Ruchi Dubey', condition: 'Gynaecological Care', date: 'March 2026', review: 'She is empathetic, spends time explaining and ensures your well-being. She is warm, understanding, and very knowledgeable. Every visit felt personal and never rushed. I felt completely at ease discussing sensitive concerns — she creates a genuinely safe and supportive space. I would highly recommend her.' },
   { pages: ['pregnancy'], name: 'Rishu Kumari', condition: 'Pregnancy Care', date: 'May 2026', review: 'Finding Dr. Anjani was the best decision I made during my pregnancy! She is not just a brilliant gynecologist but a doctor with a golden heart. Her calm demeanor and ability to explain even complex things simply is remarkable. She made every appointment feel reassuring and never once made me feel rushed. I always left her clinic smiling and stress-free.' },
+  { pages: ['laparoscopy', 'second-opinion-lap'], name: 'Arshiya', condition: 'Ovarian Cyst · Second Opinion', date: 'November 2026', review: 'I had a cyst and went for second opinion from Dr Anjani mam, she suggested treatment which is very helpful. Her expertise ensures to provide right treatment to her patient. She did my cyst removal surgery effectively and I recommend her to all.' },
 ]
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -116,7 +127,7 @@ const mean = data.reviews.reduce((a, r) => a + r.rating, 0) / data.reviews.lengt
 const google = CURATED.map(({ order, condition, pages }) => {
   const r = byOrder.get(order)
   if (!r) throw new Error(`No review with order ${order}`)
-  const when = resolvePosted(r.posted, data.source.extractedAt)
+  const when = resolvePosted(r.posted, r.capturedAt || data.source.extractedAt)
   if (!when) throw new Error(`Cannot resolve posted date "${r.posted}" (order ${order})`)
   if (!r.text?.trim()) throw new Error(`Review ${order} has no text`)
 
