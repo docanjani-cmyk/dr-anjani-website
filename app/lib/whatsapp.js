@@ -14,6 +14,7 @@ export const WHATSAPP_MESSAGES = {
   ivf: 'Hi Dr. Anjani, I would like to consult about fertility treatment.',
   laparoscopy: 'Hi Dr. Anjani, I would like to consult about laparoscopic surgery.',
   hysterectomy: 'Hi Dr. Anjani, I would like to consult about a hysterectomy. I am sending my reports.',
+  menopause: 'Hi Dr. Anjani, I would like to consult about menopause / hormone therapy.',
   cosmetic: 'Hi Dr. Anjani, I would like to consult about gynecosmetic treatment.',
   'ivf-second-opinion':
     'Hi Dr. Anjani, we are undergoing fertility treatment and would like a second opinion. I am sending our reports.',

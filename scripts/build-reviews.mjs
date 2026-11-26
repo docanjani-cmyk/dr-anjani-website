@@ -50,15 +50,15 @@ const CURATED = [
   // ── PCOS / hormonal ──────────────────────────────────────────────────────
   { order: 71,  condition: 'PCOS, Fertility & Insulin Resistance',  pages: ['home', 'pcos'] },
   { order: 352, condition: 'PCOD & Irregular Periods',              pages: ['pcos'] },
-  { order: 13,  condition: 'Ongoing Gynaecological Care',           pages: ['pcos'] },
-  { order: 32,  condition: 'Gynaecological Care',                   pages: ['pcos'] },
+  { order: 13,  condition: 'Ongoing Gynaecological Care',           pages: ['pcos', 'menopause'] },
+  { order: 32,  condition: 'Gynaecological Care',                   pages: ['pcos', 'menopause'] },
   { order: 411, condition: 'Gynaecological Care',                   pages: ['pcos'] },
 
   // ── cosmetic / gynaecological wellness ───────────────────────────────────
   { order: 125, condition: 'Laser Vaginal Rejuvenation',            pages: ['home', 'cosmetic'] },
   { order: 396, condition: 'Gynaecological Care',                   pages: ['cosmetic'] },
   { order: 290, condition: 'Gynaecological Care',                   pages: ['cosmetic'] },
-  { order: 34,  condition: 'Gynaecological Care',                   pages: ['cosmetic'] },
+  { order: 34,  condition: 'Gynaecological Care',                   pages: ['cosmetic', 'menopause'] },
   { order: 211, condition: 'Fibroid Removal',                       pages: ['cosmetic', 'second-opinion-lap', 'hysterectomy'] },
 
   // ── newer reviews, spot-checked 2026-11-23 (listing now at 487) ─────────
@@ -81,6 +81,11 @@ const PRACTO = [
   { pages: ['cosmetic'], name: 'Ruchi Dubey', condition: 'Gynaecological Care', date: 'March 2026', review: 'She is empathetic, spends time explaining and ensures your well-being. She is warm, understanding, and very knowledgeable. Every visit felt personal and never rushed. I felt completely at ease discussing sensitive concerns — she creates a genuinely safe and supportive space. I would highly recommend her.' },
   { pages: ['pregnancy'], name: 'Rishu Kumari', condition: 'Pregnancy Care', date: 'May 2026', review: 'Finding Dr. Anjani was the best decision I made during my pregnancy! She is not just a brilliant gynecologist but a doctor with a golden heart. Her calm demeanor and ability to explain even complex things simply is remarkable. She made every appointment feel reassuring and never once made me feel rushed. I always left her clinic smiling and stress-free.' },
   { pages: ['laparoscopy', 'second-opinion-lap'], name: 'Arshiya', condition: 'Ovarian Cyst · Second Opinion', date: 'November 2026', review: 'I had a cyst and went for second opinion from Dr Anjani mam, she suggested treatment which is very helpful. Her expertise ensures to provide right treatment to her patient. She did my cyst removal surgery effectively and I recommend her to all.' },
+  // Practo "Visited for: Menopause Therapy" — the only review tagged for this
+  // condition in the 340-story snapshot (data/practo-stories.json, captured
+  // 2026-08-26, "a year ago" relative date). Thin and anonymised, but it's the
+  // only direct evidence of a menopause consult on either platform.
+  { pages: ['menopause'], name: 'Verified Patient', condition: 'Menopause Therapy', date: 'August 2025', review: 'Good place for check up, doctor Anjani was very supportive and friendly. Will refer many more people who ever need support.' },
 ]
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -167,7 +172,7 @@ const practo = PRACTO.map(p => ({
 
 const all = [...google, ...practo]
 const PAGES = ['home', 'laparoscopy', 'hysterectomy', 'pregnancy', 'ivf', 'pcos', 'cosmetic',
-  'second-opinion-lap', 'second-opinion-ivf']
+  'second-opinion-lap', 'second-opinion-ivf', 'menopause']
 
 const render = f => '  {\n' + Object.entries(f)
   .map(([k, v]) => `    ${k}: ${v === null ? 'null' : typeof v === 'string' ? esc(v) : String(v)},`)

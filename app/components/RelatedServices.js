@@ -14,6 +14,10 @@ const BLURBS = {
     title: 'Hysterectomy',
     desc: 'When it is genuinely needed, what is worth trying first, and what the weeks after the operation actually look like.',
   },
+  '/menopause': {
+    title: 'Menopause & HRT',
+    desc: 'Hormone replacement therapy and non-hormonal options for hot flashes, sleep, mood and bone health.',
+  },
   '/ivf-infertility': {
     title: 'IVF & Fertility',
     desc: 'Fertility evaluation, IUI and IVF, including the surgical causes of infertility that cycles alone will not resolve.',

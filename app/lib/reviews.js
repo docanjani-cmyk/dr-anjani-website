@@ -1180,5 +1180,58 @@ export const SECOND_OPINION_IVF_REVIEWS = [
   },
 ]
 
+export const MENOPAUSE_REVIEWS = [
+  {
+    name: 'suresh choudhary',
+    condition: 'Ongoing Gynaecological Care',
+    date: 'July 2026',
+    datePublished: '2026-07-23',
+    dateApprox: false,
+    rating: 5,
+    img: null,
+    meta: '5 reviews',
+    review: 'We have been consulting Dr Anjani Dixit for the past few months and have had a wonderful experience. She is incredibly patient caring and always explains everything so clearly. Her continuous support has given us a lot of confidence. Highly recommended.',
+    url: 'https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xKc1RsQklTVTlmUlVOWlUyZDFVekJaWlcxVE4wRRAB!2m1!1s0x0:0x8a10ef32ffc4e2ef!3m1!1s2@1:CAIQACodChtycF9oOlJsTlBISU9fRUNZU2d1UzBZZW1TN0E%7C%7C',
+    source: 'google',
+  },
+  {
+    name: 'Shivam Sharma',
+    condition: 'Gynaecological Care',
+    date: 'July 2026',
+    datePublished: '2026-07-23',
+    dateApprox: false,
+    rating: 5,
+    img: '/reviewers/shivam-sharma.jpg',
+    meta: '5 reviews',
+    review: 'Dr. Anjani Dixit is an exceptional gynaecologist who combines medical expertise with genuine compassion. She listens patiently, explains every diagnosis and treatment option clearly, and ensures her patients feel comfortable and confident throughout their care. Her calm, caring approach and attention to detail make every consultation reassuring. I highly recommend Dr. Anjani Dixit to anyone looking for a knowledgeable, approachable, and trustworthy gynaecologist in Bangalore.',
+    url: 'https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xwNmNYUjFSblI0UldKVFZVVnNXWEpEVG1sd1dIYxAB!2m1!1s0x0:0x8a10ef32ffc4e2ef!3m1!1s2@1:CAIQACodChtycF9oOlp6cXR1RnR4RWJTVUVsWXJDTmlwWHc%7C%7C',
+    source: 'google',
+  },
+  {
+    name: 'mangala TS',
+    condition: 'Gynaecological Care',
+    date: 'July 2026',
+    datePublished: '2026-07-23',
+    dateApprox: false,
+    rating: 5,
+    img: '/reviewers/mangala-ts.jpg',
+    meta: '1 review',
+    review: 'The Best gynecologist is one who listens with compassion, treats with excellence, and cares with all their heart. Thank you for the help great experience good and friendly Doctor , Best gynaecologist for women care in bangalore.',
+    url: 'https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2s5RFRta3hORVI2VFhsVmIyWndlVk53Vm0wMVpsRRAB!2m1!1s0x0:0x8a10ef32ffc4e2ef!3m1!1s2@1:CAIQACodChtycF9oOk9DTmkxNER6TXlVb2ZweVNwVm01ZlE%7C%7C',
+    source: 'google',
+  },
+  {
+    name: 'Verified Patient',
+    condition: 'Menopause Therapy',
+    date: 'August 2025',
+    rating: 5,
+    img: null,
+    meta: null,
+    review: 'Good place for check up, doctor Anjani was very supportive and friendly. Will refer many more people who ever need support.',
+    url: null,
+    source: 'practo',
+  },
+]
+
 /** Top reviews used for schema.org Review markup. */
 export const SCHEMA_REVIEWS = HOME_REVIEWS.filter(r => r.source === 'google' && !r.dateApprox).slice(0, 6)
