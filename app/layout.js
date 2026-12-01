@@ -33,7 +33,17 @@ export const metadata = {
     description: `Trusted gynaecologist in Indiranagar, Bengaluru. 14+ years, 5.0★ on Google, ${REVIEW_STATS.total}+ reviews.`,
     images: ['https://anjanidixit.com/IMG-20251024-WA0023.jpg'],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
 }
 
 const physicianSchema = {
