@@ -70,6 +70,16 @@ const CURATED = [
   { order: -6,  condition: 'Laparoscopic Hysterectomy',              pages: ['hysterectomy'] },
   { order: -7,  condition: 'Laparoscopic Ovarian Cystectomy',        pages: ['laparoscopy'] },
   { order: -8,  condition: 'Pregnancy Care & Delivery',              pages: ['home', 'pregnancy'] },
+
+  // ── newer reviews, spot-checked 2026-12-02 (listing now at 491) ────────
+  { order: -9,  condition: 'Gynaecological Consultation',            pages: ['home'] },
+  { order: -10, condition: 'Gynaecological Care',                    pages: ['home'] },
+  { order: -11, condition: 'Pregnancy Care',                         pages: ['home', 'pregnancy'] },
+  { order: -12, condition: 'Gynaecological Care',                    pages: ['home'] },
+  { order: -13, condition: 'Ovarian Cyst Removal Surgery',           pages: ['laparoscopy', 'second-opinion-lap'] },
+  { order: -14, condition: 'Ovarian Cyst Removal Surgery',           pages: ['laparoscopy', 'second-opinion-lap'] },
+  { order: -15, condition: 'Pregnancy Care',                         pages: ['pregnancy'] },
+  { order: -16, condition: 'Pregnancy Care',                         pages: ['pregnancy'] },
 ]
 
 /** Practo reviews kept where Google has little topical coverage. Not verifiable, so no link. */
@@ -86,6 +96,10 @@ const PRACTO = [
   // 2026-08-26, "a year ago" relative date). Thin and anonymised, but it's the
   // only direct evidence of a menopause consult on either platform.
   { pages: ['menopause'], name: 'Verified Patient', condition: 'Menopause Therapy', date: 'August 2025', review: 'Good place for check up, doctor Anjani was very supportive and friendly. Will refer many more people who ever need support.' },
+  // Practo, Recent sort, spot-checked 2026-12-02 ("24 days ago" -> ~Nov 2026).
+  // Covers the full trying-to-conceive-through-delivery arc; no Google review
+  // in the 2026-12-02 pass covered that combination as fully.
+  { pages: ['ivf', 'pregnancy', 'second-opinion-ivf'], name: 'Verified Patient', condition: 'Fertility Treatment & Pregnancy Care', date: 'November 2026', review: 'Words cannot express how grateful we are to Dr Anjani. From our very first consultation when we were trying to conceive, to the continuous guidance throughout the pregnancy and the safe delivery of our baby, Dr. Anjani has been absolute pillar of support.\nWhat stands out most is their patience, calm demeanor, and empathetic approach. Every concern, no matter how small, was addressed with thorough explanation and immense care. Their expertise made us feel confident and reassured at every single step of this life-changing journey.\nWe are blessed with a healthy baby today, and a huge part of that is thanks to Dr. Anjani and the wonderful team. We highly recommend them to any couple embarking on the journey of parenthood!' },
 ]
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -94,12 +108,13 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
 /** Google only exposes relative dates, so resolve them against the export date. */
 function resolvePosted(posted, extractedAt) {
   const base = new Date(extractedAt + 'T00:00:00Z')
-  const m = posted.match(/(?:^|\s)(a|an|\d+)\s+(day|week|month|year)s?\s+ago/i)
+  const m = posted.match(/(?:^|\s)(a|an|\d+)\s+(hour|day|week|month|year)s?\s+ago/i)
   if (!m) return null
   const n = /^\d+$/.test(m[1]) ? Number(m[1]) : 1
   const d = new Date(base)
   const unit = m[2].toLowerCase()
-  if (unit === 'day') d.setUTCDate(d.getUTCDate() - n)
+  if (unit === 'hour') { /* same day as capturedAt */ }
+  else if (unit === 'day') d.setUTCDate(d.getUTCDate() - n)
   else if (unit === 'week') d.setUTCDate(d.getUTCDate() - n * 7)
   else if (unit === 'month') d.setUTCMonth(d.getUTCMonth() - n)
   else d.setUTCFullYear(d.getUTCFullYear() - n)
